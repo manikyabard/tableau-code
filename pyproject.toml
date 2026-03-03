@@ -1,0 +1,39 @@
+[project]
+name = "tabl"
+version = "0.1.0"
+description = "Programmatic manipulation of Tableau Desktop workbook files (.twb, .twbx)"
+requires-python = ">=3.10"
+dependencies = [
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+extract = [
+    "pantab>=4.0",
+    "pandas>=2.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "lxml-stubs",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tabl"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
